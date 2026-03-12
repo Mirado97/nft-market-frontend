@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  from {
+    top: 0;
+  }
+
+  to {
+    top: 100%;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #030811;
+    color: #e2eaf4;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060d1a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #00ff9d40;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00ff9d80;
+  }
+
+  ::selection {
+    background: #00ff9d30;
+    color: #00ff9d;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background-color: rgba(13, 30, 53, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+  }
+
+  .glass-card-bright {
+    background-color: rgba(13, 30, 53, 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 255, 157, 0.1);
+    border-radius: 1rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    color: #030811;
+    background-image: linear-gradient(to right, #00ff9d, #00e5ff);
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    outline: none;
+  }
+
+  .btn-primary:hover {
+    background-image: linear-gradient(to right, #00e5ff, #a8ff3e);
+    box-shadow: 0 0 25px rgba(0, 255, 157, 0.5);
+    transform: scale(1.05);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    color: #00ff9d;
+    border: 1px solid rgba(0, 255, 157, 0.3);
+    background-color: rgba(0, 255, 157, 0.05);
+    transition: all 0.3s;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .btn-ghost:hover {
+    background-color: rgba(0, 255, 157, 0.1);
+    border-color: rgba(0, 255, 157, 0.6);
+    box-shadow: 0 0 15px rgba(0, 255, 157, 0.2);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.95);
+  }
+
+  .gradient-text {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #00ff9d, #00e5ff, #7b2fff);
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .badge-auction {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .badge-rare {
+    background-color: rgba(123, 47, 255, 0.15);
+    color: #c4b5fd;
+    border: 1px solid rgba(123, 47, 255, 0.3);
+  }
+
+  .badge-new {
+    background-color: rgba(0, 255, 157, 0.15);
+    color: #00ff9d;
+    border: 1px solid rgba(0, 255, 157, 0.3);
+  }
+
+  .badge-top {
+    background-color: rgba(234, 179, 8, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+  }
+
+  .hex-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66z' fill='none' stroke='%2300ff9d' stroke-opacity='0.04'/%3E%3Cpath d='M28 100L0 84V50l28-16 28 16v34L28 100z' fill='none' stroke='%2300ff9d' stroke-opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .bio-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-shadow-neon {
+    text-shadow: 0 0 20px rgba(0, 255, 157, 0.5), 0 0 40px rgba(0, 255, 157, 0.3);
+  }
+}
